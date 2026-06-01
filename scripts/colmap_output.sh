@@ -1,8 +1,12 @@
 #!/bin/bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FAST_LIVO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 TARGET_DIRS=(
-    "$(rospack find fast_livo)/Log/Colmap/images"
-    "$(rospack find fast_livo)/Log/Colmap/sparse/0"
+    "${FAST_LIVO_DIR}/Log/Colmap/images"
+    "${FAST_LIVO_DIR}/Log/Colmap/sparse/0"
 )
 
 for dir in "${TARGET_DIRS[@]}"; do
@@ -15,11 +19,7 @@ for dir in "${TARGET_DIRS[@]}"; do
 done
 
 for dir in "${TARGET_DIRS[@]}"; do
-    if [ ! -d "$dir" ]; then
-        mkdir -p "$dir"
-        echo "Created: $dir"
-    else
-        echo "Exists: $dir"
-    fi
+    mkdir -p "$dir"
+    echo "Created: $dir"
 done
 
