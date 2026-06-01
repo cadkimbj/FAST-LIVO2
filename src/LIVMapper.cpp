@@ -116,6 +116,19 @@ void LIVMapper::readParameters(rclcpp::Node::SharedPtr &node)
   this->node->declare_parameter<bool>("publish.pub_effect_point_en", false);
   this->node->declare_parameter<bool>("publish.dense_map_en", false);
 
+  this->node->declare_parameter<std::string>("parameter_blackboard.model", "");
+  this->node->declare_parameter<int>("parameter_blackboard.width", 0);
+  this->node->declare_parameter<int>("parameter_blackboard.height", 0);
+  this->node->declare_parameter<double>("parameter_blackboard.scale", 1.0);
+  this->node->declare_parameter<double>("parameter_blackboard.fx", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.fy", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.cx", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.cy", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.d0", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.d1", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.d2", 0.0);
+  this->node->declare_parameter<double>("parameter_blackboard.d3", 0.0);
+
   // get parameter
   this->node->get_parameter("common.lid_topic", lid_topic);
   this->node->get_parameter("common.imu_topic", imu_topic);
@@ -259,12 +272,12 @@ void LIVMapper::initializeSubscribersAndPublishers(rclcpp::Node::SharedPtr &node
 {
   image_transport::ImageTransport it(this->node);
   if (p_pre->lidar_type == AVIA) {
-    sub_pcl = this->node->create_subscription<livox_ros_driver2::msg::CustomMsg>(lid_topic, 200000, std::bind(&LIVMapper::livox_pcl_cbk, this, std::placeholders::_1));
+    sub_pcl = this->node->create_subscription<livox_ros_driver2::msg::CustomMsg>(lid_topic, 10, std::bind(&LIVMapper::livox_pcl_cbk, this, std::placeholders::_1));
   } else {
-    sub_pcl = this->node->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, 200000, std::bind(&LIVMapper::standard_pcl_cbk, this, std::placeholders::_1));
+    sub_pcl = this->node->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, 10, std::bind(&LIVMapper::standard_pcl_cbk, this, std::placeholders::_1));
   }
-  sub_imu = this->node->create_subscription<sensor_msgs::msg::Imu>(imu_topic, 200000, std::bind(&LIVMapper::imu_cbk, this, std::placeholders::_1));
-  sub_img = this->node->create_subscription<sensor_msgs::msg::Image>(img_topic, 200000, std::bind(&LIVMapper::img_cbk, this, std::placeholders::_1));
+  sub_imu = this->node->create_subscription<sensor_msgs::msg::Imu>(imu_topic, 300, std::bind(&LIVMapper::imu_cbk, this, std::placeholders::_1));
+  sub_img = this->node->create_subscription<sensor_msgs::msg::Image>(img_topic, 10, std::bind(&LIVMapper::img_cbk, this, std::placeholders::_1));
   
   pubLaserCloudFullRes = this->node->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered", 100);
   pubNormal = this->node->create_publisher<visualization_msgs::msg::MarkerArray>("/visualization_marker", 100);
@@ -897,9 +910,7 @@ void LIVMapper::imu_cbk(const sensor_msgs::msg::Imu::ConstSharedPtr &msg_in)
 
 cv::Mat LIVMapper::getImageFromMsg(const sensor_msgs::msg::Image::ConstSharedPtr &img_msg)
 {
-  cv::Mat img;
-  img = cv_bridge::toCvShare(img_msg, "bgr8")->image;
-  return img;
+  return cv_bridge::toCvCopy(img_msg, "bgr8")->image;
 }
 
 // static int i = 0;
@@ -1416,6 +1427,9 @@ void LIVMapper::publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry
   odomAftMapped.child_frame_id = "aft_mapped";
   odomAftMapped.header.stamp = this->node->get_clock()->now(); //.ros::Time()fromSec(last_timestamp_lidar);
   set_posestamp(odomAftMapped.pose.pose);
+  odomAftMapped.twist.twist.linear.x = _state.vel_end(0);
+  odomAftMapped.twist.twist.linear.y = _state.vel_end(1);
+  odomAftMapped.twist.twist.linear.z = _state.vel_end(2);
 
   static std::shared_ptr<tf2_ros::TransformBroadcaster> br;
   br = std::make_shared<tf2_ros::TransformBroadcaster>(this->node);
