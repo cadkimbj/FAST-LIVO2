@@ -72,34 +72,6 @@ OpenCV>=4.2, Follow [Opencv Installation](http://opencv.org/).
 sudo apt install ros-$ROS_DISTRO-sophus
 ```
 
-#### Building from source
-Sophus Installation for the non-templated/double-only version.
-
-```bash
-git clone https://github.com/strasdat/Sophus.git
-cd Sophus
-git checkout a621ff
-mkdir build && cd build && cmake ..
-make
-sudo make install
-```
-
-if build fails due to `so2.cpp:32:26: error: lvalue required as left operand of assignment`, modify the code as follows:
-
-**so2.cpp**
-```diff
-namespace Sophus
-{
-
-SO2::SO2()
-{
--  unit_complex_.real() = 1.;
--  unit_complex_.imag() = 0.;
-+  unit_complex_.real(1.);
-+  unit_complex_.imag(0.);
-}
-```
-
 ### 2.4 Vikit
 
 Vikit contains camera models, some math and interpolation functions that we need. Vikit is a catkin project, therefore, download it into your catkin workspace source folder.
@@ -107,16 +79,9 @@ Vikit contains camera models, some math and interpolation functions that we need
 For well-known reasons, ROS2 does not have a direct global parameter server and a simple method to obtain the corresponding parameters. For details, please refer to https://discourse.ros.org/t/ros2-global-parameter-server-status/10114/11. I use a special way to get camera parameters in Vikit. While the method I've provided so far is quite simple and not perfect, it meets my needs. More contributions to improve `rpg_vikit` are hoped.
 
 ```bash
-# Different from the one used in fast-livo1
 cd fast_ws/src
-git clone https://github.com/Robotic-Developer-Road/rpg_vikit.git 
+git clone https://github.com/cadkimbj/rpg_vikit.git
 ```
-
-Thanks to the following repositories for the code reference:
-
-- [uzh-rpg/rpg_vikit](https://github.com/uzh-rpg/rpg_vikit)
-- [xuankuzcr/rpg_vikit](https://github.com/xuankuzcr/rpg_vikit)
-- [uavfly/vikit](https://github.com/uavfly/vikit)
 
 ### 2.5 **livox_ros_driver2**
 
@@ -130,7 +95,7 @@ Clone the repository and colcon build:
 
 ```
 cd ~/fast_ws/src
-git clone https://github.com/Robotic-Developer-Road/FAST-LIVO2.git
+git clone https://github.com/cadkimbj/FAST-LIVO2.git
 cd ../
 colcon build --symlink-install --continue-on-error
 source ~/fast_ws/install/setup.bash
@@ -189,7 +154,3 @@ Do not forget to `source` your ROS2 workspace before running the following comma
 ros2 launch fast_livo mapping_aviz.launch.py use_rviz:=True
 ros2 bag play -p Retail_Street  # space bar controls play/pause
 ```
-
-## 5. License
-
-The source code of this package is released under the [**GPLv2**](http://www.gnu.org/licenses/) license. For commercial use, please contact me at <zhengcr@connect.hku.hk> and Prof. Fu Zhang at <fuzhang@hku.hk> to discuss an alternative license.
