@@ -79,7 +79,8 @@ Vikit contains camera models, some math and interpolation functions that we need
 For well-known reasons, ROS2 does not have a direct global parameter server and a simple method to obtain the corresponding parameters. For details, please refer to https://discourse.ros.org/t/ros2-global-parameter-server-status/10114/11. I use a special way to get camera parameters in Vikit. While the method I've provided so far is quite simple and not perfect, it meets my needs. More contributions to improve `rpg_vikit` are hoped.
 
 ```bash
-cd fast_ws/src
+mkdir -p ~/ws_fast_livo2/src
+cd ~/ws_fast_livo2/src
 git clone https://github.com/cadkimbj/rpg_vikit.git
 ```
 
@@ -94,7 +95,7 @@ why not use `livox_ros_driver`? Because it is not compatible with ROS2 directly.
 Clone the repository and colcon build:
 
 ```
-cd ~/fast_ws/src
+cd ~/ws_fast_livo2/src
 git clone https://github.com/cadkimbj/FAST-LIVO2.git
 cd ../
 colcon build --symlink-install --continue-on-error
