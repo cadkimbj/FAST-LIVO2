@@ -1,9 +1,8 @@
 /**:
   ros__parameters:
     common:
-      img_topic: "/Sim/SceneBasicDrone/robots/Drone1/sensors/ForwardCamera/scene_camera/image"
-      # lid_topic: "/livox/lidar"
-      lid_topic: "/Sim/SceneBasicDrone/robots/Drone1/sensors/lidar1/lidar"
+      img_topic: "/Sim/SceneBasicDrone/robots/Drone1/sensors/ForwardCamera/scene_camera/image_raw"
+      lid_topic: "/Sim/SceneBasicDrone/robots/Drone1/sensors/lidar1/lidar" # lid_topic: "/livox/lidar"
       imu_topic: "/Sim/SceneBasicDrone/robots/Drone1/sensors/IMU1/imu_kinematics"
       img_en: 1
       lidar_en: 1
@@ -14,18 +13,18 @@
       extrinsic_R: [-1.0, 0.0, 0.0,
                     0.0, 1.0, 0.0,
                     0.0, 0.0, -1.0]
-      Rcl: [0.0,-1.0,0.0,
-            0.5,0.0,0.8660254,
-            -0.8660254,0.0,0.5] 
-      Pcl: [0.0, 0.2866025, -0.2964102]
+      # Rcl: [0.0,-1.0,0.0,
+      #       0.5,0.0,0.8660254,
+      #       -0.8660254,0.0,0.5] 
+      # Pcl: [0.0, 0.2866025, -0.2964102]
       # extrinsic_T: [0.0, 0.0, -0.1]
       # extrinsic_R: [-1.0, 0.0, 0.0,
       #               0.0, 1.0, 0.0,
       #               0.0, 0.0, -1.0]
-      # Rcl: [0.0,-1.0,0.0,
-      #       0.0,0.0,1.0,
-      #       -1.0,0.0,0.0] 
-      # Pcl: [0.0, 0.2866025,-0.2964102]   
+      Rcl: [0.0,-1.0,0.0,
+            0.0,0.0,1.0,
+            -1.0,0.0,0.0] 
+      Pcl: [0.0, 0.1, -0.4]   
 
     time_offset: 
       imu_time_offset: 0.0

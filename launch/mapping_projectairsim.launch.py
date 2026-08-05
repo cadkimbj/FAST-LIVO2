@@ -83,9 +83,14 @@ def generate_launch_description():
                 'compressed', 
                 'raw',
             ],
+            parameters=[
+            {
+            "in.mode": "color",
+            },
+            ],
             remappings=[
-                ("in",  "/left_camera/image"), 
-                ("out", "/left_camera/image")
+                ("in/compressed",  "/Sim/SceneBasicDrone/robots/Drone1/sensors/ForwardCamera/scene_camera/image/compressed"), 
+                ("out", "/Sim/SceneBasicDrone/robots/Drone1/sensors/ForwardCamera/scene_camera/image_raw")
             ],
             output="screen",
             respawn=use_respawn,
